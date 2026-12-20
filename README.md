@@ -81,7 +81,7 @@ experiments/crash-simulation.ts   workers killed mid-job, in one process
 
 ## How to run
 
-Needs Node 20 or later.
+Needs Node 22 or later.
 
 ```bash
 npm install
@@ -143,7 +143,7 @@ There are 60 tests in four files:
 - `worker.test.ts` covers concurrency, delays, retry timing, dead-lettering, redelivery after a worker dies, lease renewal for long jobs and graceful shutdown. It uses real timers with short intervals.
 - `queue.test.ts` and `backoff.test.ts` cover the producer API and the backoff maths.
 
-The GitHub Actions workflow ([.github/workflows/ci.yml](.github/workflows/ci.yml)) starts a Redis 7 service container and sets `REDIS_URL`, so in CI the contract tests also run against a real server. That job passed on 20 December 2026, on Node 22.
+The GitHub Actions workflow ([.github/workflows/ci.yml](.github/workflows/ci.yml)) starts a Redis 8 service container and sets `REDIS_URL`, so in CI the contract tests also run against a real server. That job passed on 20 December 2026, on Node 26.
 
 ## Results
 
@@ -204,7 +204,7 @@ What this does not show: it kills workers inside one Node process on the in-memo
 
 ## Not run yet
 
-- The example and the simulation against a real Redis server. The contract tests have run against Redis 7 in GitHub Actions, but not on a local machine. To run locally: `docker compose up -d`, then `REDIS_URL=redis://localhost:6379 npm test`, and the same variable for `npm run example` and `npm run experiment`.
+- The example and the simulation against a real Redis server. The contract tests have run against Redis 8 in GitHub Actions, but not on a local machine. To run locally: `docker compose up -d`, then `REDIS_URL=redis://localhost:6379 npm test`, and the same variable for `npm run example` and `npm run experiment`.
 - `docker-compose.yml`. Written, not started.
 - Throughput and latency. There is no benchmark. It needs a real Redis server and a load script that does not exist yet.
 - A crash test with real processes. Killing worker processes with `SIGKILL` against Redis would be a stronger test than the in-process simulation.
